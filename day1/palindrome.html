@@ -1,0 +1,33 @@
+<html>
+<head>
+    <title>palindrome</title>
+</head>
+<body>
+
+    <label for="inp">enter string:</label>
+<input type="text" name="" id="inp">
+
+<button onclick="palindrome()">submit</button>
+
+    <script>
+        function palindrome(){
+        let str=document.getElementById("inp").value;
+        let i=str.length-1;
+        let rev="";
+        for(let j=i;j>=0;j--){
+            rev+=str[j];
+
+        }
+        if(str==rev)
+        console.log("string is a palindrome");
+        else
+        console.log("string is not a palindrome");
+        }   
+    </script>
+
+
+
+
+
+</body>
+</html>

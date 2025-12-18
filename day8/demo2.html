@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.global.prod.js"></script></head>
+<body>
+    <div id="gone">
+        <div>{{name}}</div>
+        <div>{{age}}</div>
+        <div><input type="text" v-model="name"></div>
+        <div><input type="number" v-model="age"></div>
+        <div><button v-on:click="increment">increment</button></div>
+        <br>
+
+        <ul>
+         <li v-for="c,i in cities" style="display:flex;">
+        <div style="width:150px;" >{{i}} {{c}}
+        </div>
+        <input type="button" v-on:click="delete_city(i)" value="X">
+        </li>
+        </ul>
+        <div><input type="text" v-model="new_city"><input type="button" value="AddCity" v-on:click="add_city"></div>
+
+
+    
+    </div>
+    <script>
+        const app=Vue.createApp({
+            data: function(){
+
+                return{
+                    name:"satish",
+                    age:10,
+                     cities: ["Kakinada", "Rajahmundry", "Visakapatnam"],
+                     new_city:""
+                }
+            },
+            methods :{
+                increment: function(){
+                    this.age=this.age+1;
+                },
+                delete_city : function(i){
+                    this.cities.splice(i,1);
+                },
+                add_city: function(){
+                    this.cities.push(this.new_city);
+                    this.new_city="";
+
+                },
+            }
+        }).mount("#gone")
+    </script>
+</body>
+</html>

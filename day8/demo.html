@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.global.prod.js"></script>
+    
+</head>
+<body>
+    <div id="app">
+        <ol>
+            <li v-for="(index,x) in manyFoods">{{index}}:{{x.name}}</li>
+        </ol>
+        <input type="text" v-model="name">
+
+        <h2> {{name}}</h2>
+    </div>
+    <script>
+        const app=Vue.createApp({
+            data : function(){
+                return {
+                    name: "liith",
+                manyFoods:
+                     [
+                        {name: 'Burrito', url: 'img_burrito.svg'},
+                        {name: 'Salad', url: 'img_salad.svg'},
+                        {name: 'Cake', url: 'img_cake.svg'},
+                        {name: 'Soup', url: 'img_soup.svg'},
+                        {name: 'Fish', url: 'img_fish.svg'},
+                        {name: 'Pizza', url: 'img_pizza.svg'},
+                        {name: 'Rice', url: 'img_rice.svg'}
+                    ]
+
+                }
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+</html>

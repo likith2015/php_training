@@ -1,0 +1,49 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<textarea id="text" style="width:100%;height:200px; border:1px solid red;" ><?php echo htmlspecialchars( file_get_contents("textfile.txt") ); ?></textarea>
+<textarea id="expression" style="width:100%;height:50px; border:1px solid blue;" >/[a-z]+/</textarea>
+<input type="button" value="Match" onclick="do_matching()" >
+<pre><div id="result" ></div></pre>
+<script>
+	function do_matching(){
+		t = document.getElementById("text").value;
+		r = document.getElementById("expression").value;
+		//reg = new RegExp( r, "g" );
+		eval("reg1=" + r + "g" );
+		eval("reg2=" + r );
+		console.log( reg1 );
+		m = t.match( reg1 );
+		console.log( m );	
+		/*v = JSON.stringify(m,null,4);
+		v = v.replace( /\</g, "&lt;");
+		v = v.replace( /\>/g, "&gt;");
+		document.getElementById("result").innerHTML = v;
+		*/
+		var matches = [];
+		for(var i=0;i<m.length;i++){
+			//console.log( m[i]);
+			mm = m[i].match( reg2 );
+			//console.log( mm );
+			matches.push( mm );
+		}
+
+		vstr = "<table border=1 style='border-collapse:collapse;'>" ;
+		for(var i=0;i<matches.length;i++){
+			vstr = vstr + "<tr>";
+			for(var j=0;j<matches[i].length;j++){
+				vstr = vstr + "<td>" + matches[i][j]+ "</td>";
+			}
+			vstr = vstr + "</tr>";
+		}
+		vstr = vstr + "</table>";
+		document.getElementById("result").innerHTML = vstr;
+
+	}
+</script>
+</body>
+</html>

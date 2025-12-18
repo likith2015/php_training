@@ -1,0 +1,3 @@
+name,email,dob
+satish,satish@gmail.com,12-12-2001
+likit.likit@gmail.com,13-12-2001

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forloop pattern question</title>
+</head>
+<body>
+
+    <script>
+         let n=prompt("enter a number for the pattern");    
+         let pattern="";
+        for(let i=1;i<=n;i++){
+            for(let j=n-i;j>0;j--){
+                pattern+=" ";
+            }
+            for(let j=1;j<=i;j++){
+                pattern+=i;
+                pattern+=" ";
+            }
+            pattern+="\n";  
+        }
+        
+
+        console.log(pattern);
+          
+    </script>
+</body>
+</html>
+

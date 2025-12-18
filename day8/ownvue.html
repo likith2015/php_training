@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</head>
+<body>
+        <div id="app">
+            <div>
+                <h2 style="">ACADEMY AWARDS</h2>
+                <ul class="list-group">
+                    <li v-for="data,i in movieData" style="list-style-type: none;width:600px" class="list-group-item">
+                        <div style="display:flex;" class="fs-3">
+
+                            <input type="button" value="X" v-on:click="delete_category(i)" class="btn btn-danger">
+                            <div>{{data["category"]}}</div>
+                        </div>
+                        <br>
+                        <ul>
+                            <li v-for="movie,movieno in data['movies']" style="list-style-type: none;">
+                                <br>
+                                <div style="display:flex;">
+                                <div style="width:150px" class="fs-5"> {{movieno}} , {{movie['title']}}</div>
+                                <input type="button" value="X" v-on:click="delete_movie(i,movieno)" class="btn btn-dark">
+                                </div>
+                                <br>
+                                <ul class="list-group">
+                                    <li v-for="cast,casti in movie['cast']" class="list-group-item" style="list-style-type: none; width:350px">
+                                        <div style="display:flex;">
+                                        <div style="width:300px" class="fs-6"> {{casti}} , {{cast['name']}} , {{cast['role']}}</div>
+                                        <input type="button" value="X" v-on:click="delete_member(i,movieno,casti)" class="btn btn-outline-success">
+                                        </div>
+                                    </li>
+                                </ul>
+                                <br>
+                            <!-- {{data['movies'][movieno]}} -->
+                            <div style="display:flex;"><input type="text" v-model="data['movies'][movieno]['new_cast_name']" placeholder="New cast name"  class="form-control form-control-sm" style="width:200px;">
+                            <input type="text" v-model="data['movies'][movieno]['new_cast_role']" placeholder="New cast Role" class="form-control form-control-sm" style="width:200px;">   
+                                <input type="button" v-on:click="add_member(i,movieno)" value="Addcastmember" class="btn btn-outline-secondary"></div>      
+                            </li>
+                        </ul>
+                        <br>
+                        <div style="display: flex;"><input type="text" v-model="data['new_movie']" placeholder="New movie" class="form-control form-control-sm" style="width:200px;"><input type="button" v-on:click="add_movie(i)" value="AddMovie" ></div>      
+
+                    </li>
+                </ul>
+                <div style="display: flex;"><input type="text" v-model="new_category" placeholder="New category" class="form-control form-control-lg" style="width:200px;"><input type="button" v-on:click="add_category" value="AddCategory" ></div>      
+            </div>
+        </div>
+        <script src="vue.global.prod.js"></script>
+        <script>
+            const app=Vue.createApp({
+                data: function(){
+                    return {
+                        movieData : [
+                            {
+                                category: "Action",
+                                movies: [
+                                    {
+                                        title: "John Wick",
+                            
+                                        cast: [
+                                        { name: "Keanu Reeves", role: "John Wick" },
+                                        { name: "Ian McShane", role: "Winston" }
+                                        ],
+                                        new_cast_name:"",
+                                        new_cast_role:""
+                                    },
+                                    {
+                                        title: "Mad Max: Fury Road",
+                                        
+                                        cast: [
+                                        { name: "Tom Hardy", role: "Max Rockatansky" },
+                                        { name: "Charlize Theron", role: "Furiosa" }
+                                        ],
+                                        new_cast_name:"",
+                                        new_cast_role:""
+
+                                    }
+                                ],
+                                new_movie:""
+                            },
+                            {
+                                category: "Sci-Fi",
+                                movies: [
+                                {
+                                    title: "Inception",
+                                    
+                                    cast: [
+                                    { name: "Leonardo DiCaprio", role: "Cobb" },
+                                    { name: "Joseph Gordon-Levitt", role: "Arthur" }
+                                    ],
+                                     new_cast_name:"",
+                                     new_cast_role:""
+
+                                },
+                                {
+                                    title: "The Matrix",
+                                   
+                                    cast: [
+                                    { name: "Keanu Reeves", role: "Neo" },
+                                    { name: "Laurence Fishburne", role: "Morpheus" }
+                                    ],
+                                    new_cast_name:"",
+                                    new_cast_role:""
+
+                                }
+                                ],
+                                new_movie:""
+                            }
+                        ],
+                        new_category : "",
+                    }
+                 },
+                methods: {
+                    add_category: function(){
+                        if(this["new_category"]=="")
+                        return;
+                        this.movieData.push({
+                            category:this["new_category"],
+                            movies:[],
+                            new_category:""
+
+                        });
+                        this["new_category"]="";
+
+                    },
+                    delete_category: function(i){
+                        this.movieData.splice(i,1);
+
+                    },
+                    add_member: function(i,movieno){
+                        if(this.movieData[i]["movies"][movieno]["new_cast_name"]=="" || this.movieData[i]["movies"][movieno]['new_cast_role']==""){ 
+                            return;
+                        }
+                        let name=this.movieData[i]["movies"][movieno]['new_cast_name'];
+                        let role=this.movieData[i]["movies"][movieno]['new_cast_role'];
+                        this.movieData[i]["movies"][movieno]["cast"].push({name,role});
+                        this.movieData[i]["movies"][movieno]['new_cast_name']="";
+                        this.movieData[i]["movies"][movieno]['new_cast_role']="";
+                    },
+                    delete_member: function(i,movieno,casti){
+                        this.movieData[i]["movies"][movieno]["cast"].splice(casti,1);
+
+                    },
+                    add_movie: function(i){
+                        if(this.movieData[i]["new_movie"]=="")
+                        return;
+                            
+                        this.movieData[i]["movies"].push({
+                            title:this.movieData[i]["new_movie"],
+                            cast:[],
+                            new_cast_name:"",
+                            new_cast_role:""
+                        });
+                        this.movieData[i]["new_movie"]="";
+                    },
+                    delete_movie: function(i,movieno){
+                        this.movieData[i]["movies"].splice(movieno,1);
+                    }
+                }
+            }).mount("#app");
+        </script>
+
+</body>
+</html>

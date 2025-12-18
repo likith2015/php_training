@@ -1,0 +1,144 @@
+<body>
+    
+    <div id="cities_list"></div>
+    <table>
+        <tr>
+            
+            <td>CITY</td>
+            <td><input type="text" id="citydata"></td>
+            
+        </tr>
+        <tr>
+            
+            <td>
+                population
+            </td>
+            <td>
+                <input type="text" id="popdata">
+            </td>
+            
+        </tr>
+        <tr>
+            
+            <td>
+                MLA
+            </td>
+            <td>
+                <input type="text" id="mladata">
+            </td>
+            
+        </tr>
+        
+        <tr>
+            <td></td>
+            <td><input type="button"  value="addcity" onclick="add_city()"></td>
+            </tr>
+            
+            
+        </table>
+       
+    </body>
+
+
+
+<script>
+ let cities = [
+{
+    city:"hyderabad",
+    population:"1000",
+    mla:"likith"
+
+},
+{
+    city:"kakinada",
+    population:"100",
+    mla:"j.satish"
+
+},
+{
+    city:"metiguda",
+    population:"200",
+    mla:"dbnfkj"
+
+
+}
+]
+let c=document.getElementById("cities_list");
+let city=document.getElementById("citydata");
+let pop=document.getElementById("popdata");
+let mla=document.getElementById("mladata");
+function generate_list(){
+    c.innerHTML="";
+    for(let i=0;i<cities.length;i++){
+        let el=document.createElement("div");
+        el.style.display="flex";
+        let els1=document.createElement("div");
+        els1.innerHTML=cities[i].city;
+        els1.style.width='100px';
+        let els2=document.createElement("div");
+        els2.innerHTML=cities[i].population;
+        els2.style.width='100px';
+        // console.log(cities[i].population);
+        let els3=document.createElement("div");
+        els3.innerHTML=cities[i].mla;
+        els3.style.width='100px';
+
+
+        let els4=document.createElement("div");
+        els4.innerHTML=`<button onclick="edit_city(${i})" id="editcity">E</button>
+        <button onclick="delete_city(${i})" id="deletecity">X</button>`;
+
+       
+        
+        el.appendChild(els1);
+        el.appendChild(els2);
+        el.appendChild(els3);
+        el.appendChild(els4);
+        
+        
+        c.appendChild(el);
+    }
+
+
+}
+    function add_city(){
+        let newcity={ city:city.value,
+                      population:pop.value,
+                      mla:mla.value,
+        };
+        cities.push(newcity);
+        city.value="";
+        pop.value="";
+        mla.value="";
+        generate_list();
+        
+}
+
+function edit_city(i)
+{
+    let c=prompt("enter city name");
+    let p=prompt("enter population");
+    let m=prompt("enter mla name");
+    if(c && p && m){
+
+        cities[i].city=c;
+        cities[i].population=p;
+        cities[i].mla=m;
+        generate_list();
+    }else{
+        alert("enter correct values");
+    }
+
+
+}
+function delete_city(i){
+    cities.splice(i,1);
+    generate_list();
+
+}
+
+
+        
+generate_list();
+
+</script>

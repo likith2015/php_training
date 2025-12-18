@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vue Employee CRUD</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.15/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div id="app" class="container mt-4">
+    <div style="display: flex;justify-content: flex-end;">
+        
+        <a href="./logout.php" class="btn btn-danger mb-3">Logout</a>
+    </div>
+   <div class="d-flex justify-content-between mb-3">
+    <div>
+        <form action="upload.php" method="POST" enctype="multipart/form-data">
+            <input type="file" name="uploaded_file">
+            <button type="submit">Upload File</button>
+        </form>
+    </div>
+    <button class="btn btn-success" @click="data_download">DATA DOWNLOAD</button>
+    </div>
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Employee Details</h2>
+        <button class="btn btn-primary" @click="openAddModal">Add Employee</button>
+    </div>
+ 
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>User ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Address</th>
+                <th>Status</th><th>Edit</th><th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr v-for="user in users" :key="user.id">
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.mobile }}</td>
+                <td>{{ user.address }}</td>
+                <td>{{ user.status == 1 ? 'Yes' : 'No' }}</td>
+                <!-- <td>{{ user.created_date }}</td> -->
+                <!-- <td>{{ user.modified_date }}</td> -->
+                <td><button class="btn btn-sm btn-warning" @click="openEditModal(user)">Edit</button></td>
+                <td><button class="btn btn-sm btn-danger" @click="deleteUser(user.id)">Delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+ 
+    <div class="modal" tabindex="-1" :class="{show: showModal}" style="display:block" v-if="showModal">
+        <div class="modal-dialog">
+            <form @submit.prevent="saveUser" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ isEdit ? 'Edit Employee' : 'Add Employee' }}</h5>
+                    <button type="button" class="btn-close" @click="showModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="number" v-if="!isEdit" v-model="form.id" class="form-control mb-2" placeholder="enter unique id">
+                    <input v-model="form.name" class="form-control mb-2" placeholder="Name" required pattern="[a-zA-Z ]{4,30}">
+                    <input v-model="form.email" class="form-control mb-2" placeholder="Email" type="email" required>
+                    <input v-model="form.mobile" class="form-control mb-2" placeholder="Mobile" required maxlength="10" pattern="[6-9]{1}[0-9]{9}" title="mobile number should be allowed" >
+                    <input v-model="form.address" class="form-control mb-2" placeholder="Address" required title="d-no,street,village,city">
+ 
+                    <input v-if="!isEdit" v-model="form.password" class="form-control mb-2" placeholder="Password" type="password" required>
+ 
+                    <div class="mb-2">
+                        <label>Status:</label><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="statusYes" value="1" v-model="form.status">
+                            <label class="form-check-label" for="statusYes">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="statusNo" value="0" v-model="form.status">
+                            <label class="form-check-label" for="statusNo">No</label>
+                        </div>
+                    </div>
+                    <!-- <div>
+                        <input v-model="form.created_date" class="form-control mb-2" type="date" required>
+                        <input v-model="form.modified_date" class="form-control mb-2" type="date" required>
+                    </div> -->
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" @click="showModal = false">Close</button>
+                        <button class="btn btn-primary">{{ isEdit ? 'Update' : 'Save' }}</button>
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>
+ 
+<script>
+const { createApp } = Vue;
+ 
+createApp({
+    data() {
+        return {
+            users: [],
+            showModal: false,
+            isEdit: false,
+            form: {
+                id: '',
+                name: '',
+                email: '',
+                mobile: '',
+                address: '',
+                password: '',
+                status: '1',
+                // created_date:'',
+                // modified_date:'',
+            }
+        };
+    },
+    mounted() {
+        this.fetchUsers();
+    },
+    methods: {
+        fetchUsers() {
+            axios.post('crudoperations.php', { action: 'list' })
+                .then(res =>{
+                this.users = res.data.users;
+                // console.log(res.data.users);
+                }
+
+                );
+        },
+        openAddModal() {
+            this.resetForm();
+            this.isEdit = false;
+            this.showModal = true;
+        },
+        openEditModal(user) {
+            this.form = { ...user };
+            this.isEdit = true;
+            this.showModal = true;
+        },
+        saveUser() {
+            
+            let payload={...this.form};
+            // this.isEdit;
+            payload.action=this.isEdit? 'update' : 'add';
+ 
+            axios.post('crudoperations.php',payload).
+            then(res => {
+                if (res.data.success) {
+                    alert(this.isEdit ? "User updated" : "User added");
+                    this.showModal = false;
+                    this.fetchUsers();
+                } else {
+                    alert("Failed to save user");
+                    this.showModal = false;
+
+                }
+            });
+            this.isEdit=false;
+        },
+        deleteUser(id) {
+            if (confirm("Are you sure to delete this user?")) {
+                axios.post('crudoperations.php', { action: 'delete', user_id:id })
+                    .then(res => {
+                        console.log(res);
+                        
+                        if (res.data.success) {
+                            alert("User deleted");
+                            this.fetchUsers();
+                        } else {
+                            alert("Failed to delete user");
+                        }
+                    });
+            }
+        },
+
+        resetForm() {
+            this.form = {
+                id: '',
+                name: '',
+                email: '',
+                mobile: '',
+                address: '',
+                password: '',
+                status: '1'
+            };
+        },
+        data_download() {
+        window.open('download.php','_blank');
+        }
+    }
+}).mount('#app');
+</script>
+</body>
+</html>
+ 

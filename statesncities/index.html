@@ -1,0 +1,146 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+     <script src="https://cdn.jsdelivr.net/npm/vue@3.4.15/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="app" style="display:flex;"> 
+        
+
+        <div>
+            
+            <table class="table table-success table-striped">
+                <tr class="table-primary" v-for="state in states">
+                    <!-- <td>{{state}}</td> -->
+                    <td>{{state["id"]}} </td>  
+                    <td> <button v-on:click="fetch_cities(state['id'])">{{state["state"]}}</button></td>
+                    <td>{{state["capital"]}}</td>
+                    <td>{{state["cm"]}}</td>  
+                    <td><button v-on:click="delete_state(state['id'])">X</button></td>
+                </tr>
+              
+            </table>
+        </div>
+        <div>
+             <table class="table table-success table-striped">
+                <tr class="table-secondary" v-for="city in cities">
+                    <td>{{city["id"]}}</td>
+                    <td>{{city["state_id"]}}</td>
+                    <td><button v-on:click="fetch_areas(city['state_id'],city['id'])">{{city["city"]}}</button> </td>
+                    <td>{{city["pin"]}}</td>  
+                    <td>{{city["mla"]}}</td>  
+                    <td>{{city["population"]}}</td>
+                    <td><button v-on:click="delete_city(city['id'])">X</button></td>
+                </tr>    
+            </table>
+        </div>
+        <div>
+             <table class="table table-success table-striped">
+                <tr class="table-info" v-for="area in areas">
+                    <td>{{area["id"]}}</td>
+                    <td>{{area["state_id"]}}</td>
+                    <td>{{area["city_id"]}}</td>
+                    <td>{{area["area"]}}</td>  
+                    <td>{{area["pincode"]}}</td>
+                    <td><button v-on:click="delete_area(area['id'],area['state_id'],area['city_id'])">X</button></td>
+                </tr>
+            </table>
+        </div>
+        
+    </div>
+
+<script>
+    const app=Vue.createApp({
+        data:function(){
+            return{
+               states:[],
+               cities:[],
+               areas:[] 
+
+            }
+        },
+        mounted(){
+            this.fetch_states();
+        },
+        methods:{
+            fetch_states(){
+                axios.get("data.php",{
+                    params:{action:'liststates'}
+                }).then(res=>{
+                    this.states=res.data.states;
+                    // console.log(res.data.states);
+                    ;
+                });
+            },
+            fetch_cities(state_id){
+                // console.log("cities gfetting");
+                
+                axios.get("data.php",{
+                    params:{action:'listcities',state_id:state_id}
+                }).then(res=>{this.cities=res.data.cities;
+                    console.log(res.data.cities);
+                    
+                });
+            },
+            fetch_areas(state_id,city_id){
+                // console.log("areas getting");
+                axios.get("data.php",{
+                    params:{action:'listareas',state_id:state_id,city_id:city_id}
+                }).
+                then(res=>{
+                    // console.log(res.data.areas);
+                    this.areas=res.data.areas;
+                });
+            },
+            delete_state(state_id){
+                axios.post("data.php",{action:'deletestate',state_id:state_id}
+                ).
+                then(res=>{
+                    // console.log(res.data.areas);
+                    console.log(res);
+                    
+                    this.fetch_states();
+                    
+                });
+            },
+            delete_city(city_id){
+                axios.post("data.php",{action:'deletecity',city_id:city_id}
+                ).
+                then(res=>{
+                    // console.log(res.data.areas);
+                    console.log(res);
+                    
+                   
+                    this.fetch_cities();
+                    this.fetch_areas();
+                    
+                });
+            },
+            delete_area(area_id,state_id,city_id){
+                 axios.post("data.php",{action:'deletearea',area_id:area_id}
+                ).
+                then(res=>{
+                    // console.log(res.data.areas);
+                    console.log(res);
+                    this.fetch_areas(state_id,city_id);
+                    
+                });
+            }
+
+               
+        }
+
+    }).mount("#app");
+
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON</title>
+</head>
+<body>
+    <div id="json" >
+ 
+    </div>
+    <div>
+        <input type="text" id="name" />
+        <input type="number" id="age" />
+    </div>
+    <button id="add-btn" onclick="add_details()">add</button>
+    <script>
+        const json=document.getElementById("json")
+        const name=document.getElementById("name")
+        const age=document.getElementById("age")
+        let mode="add";
+        let editi;
+        const arr=[{
+            name:"datta",
+            age:20
+        },{
+            name:"sai",
+            age:21
+        }]
+        function load_list(){
+
+            json.innerHTML="";
+            for(let i=0;i<arr.length;i++){
+                json.innerHTML+=`<p>THE name is ${arr[i]['name']} and age is ${arr[i]['age']}<button onclick="edit_name(${i})">EDIT</button><button onclick="delete_name(${i})">X</button><p>`;
+
+            }
+        }
+        load_list();
+        
+        function add_details(){
+            if(mode=="add"){   
+                arr.push({
+                    name:name.value,
+                    age:age.value
+                });
+            }
+            else{
+                arr[editi]['name']=name.value;
+                arr[editi]['age']=age.value;
+            }
+            load_list();
+            mode="add";
+
+        }
+        function edit_name(i){
+            name.value=arr[i]['name'];
+            age.value=arr[i]['age'];
+            mode="edit";
+            editi=i;
+
+        }
+        function delete_name(i){
+            arr.splice(i,1);
+            load_list();
+
+        }
+
+
+
+    </script>

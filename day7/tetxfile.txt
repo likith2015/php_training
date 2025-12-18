@@ -1,0 +1,1064 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A simple and beautiful Vue chat component backend agnostic</title>
+    <link rel="stylesheet" href="/assets/built/screen.css?v=4ce7fc8143">
+    <link rel="shortcut icon" href="/favicon.png" type="image/png" />
+    <link rel="canonical" href="https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <link rel="amphtml" href="https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/amp/" />
+    
+    <meta property="og:site_name" content="Vue.js Examples" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="A simple and beautiful Vue chat component backend agnostic" />
+    <meta property="og:description" content="A simple and beautiful Vue chat component backend agnostic, fully customisable and extendable." />
+    <meta property="og:url" content="https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/" />
+    <meta property="og:image" content="https://vuejsexamples.com/content/images/2018/07/vue-beautiful-chat.jpg" />
+    <meta property="article:published_time" content="2018-07-31T11:18:23.000Z" />
+    <meta property="article:modified_time" content="2018-07-31T11:18:23.000Z" />
+    <meta property="article:tag" content="Chat" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A simple and beautiful Vue chat component backend agnostic" />
+    <meta name="twitter:description" content="A simple and beautiful Vue chat component backend agnostic, fully customisable and extendable." />
+    <meta name="twitter:url" content="https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/" />
+    <meta name="twitter:image" content="https://vuejsexamples.com/content/images/2018/07/vue-beautiful-chat.jpg" />
+    <meta name="twitter:label1" content="Written by" />
+    <meta name="twitter:data1" content="Vue.js Examples" />
+    <meta name="twitter:label2" content="Filed under" />
+    <meta name="twitter:data2" content="Chat" />
+    <meta property="og:image:width" content="622" />
+    <meta property="og:image:height" content="397" />
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Vue.js Examples",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://vuejsexamples.com/content/images/2017/10/vuejs-3.png",
+            "width": 286,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Vue.js Examples",
+        "image": {
+            "@type": "ImageObject",
+            "url": "//www.gravatar.com/avatar/1f87c1c5e9ccda422d03821987e2cbe5?s=250&d=mm&r=x",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://vuejsexamples.com/author/vue/",
+        "sameAs": []
+    },
+    "headline": "A simple and beautiful Vue chat component backend agnostic",
+    "url": "https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/",
+    "datePublished": "2018-07-31T11:18:23.000Z",
+    "dateModified": "2018-07-31T11:18:23.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://vuejsexamples.com/content/images/2018/07/vue-beautiful-chat.jpg",
+        "width": 622,
+        "height": 397
+    },
+    "keywords": "Chat",
+    "description": "A simple and beautiful Vue chat component backend agnostic, fully customisable and extendable.",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vuejsexamples.com/"
+    }
+}
+    </script>
+
+    <script src="/public/ghost-sdk.min.js?v=4ce7fc8143"></script>
+<script>
+ghost.init({
+	clientId: "ghost-frontend",
+	clientSecret: "78394b42ebd9"
+});
+</script>
+    <meta name="generator" content="Ghost 1.26" />
+    <link rel="alternate" type="application/rss+xml" title="Vue.js Examples" href="https://vuejsexamples.com/rss/" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-36620874-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-36620874-1');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5680150941998747" crossorigin="anonymous"></script>
+<script async src='/cdn-cgi/challenge-platform/h/g/scripts/invisible.js'></script></head>
+<body class="post-template tag-chat">
+        <nav id="navbar" class="navbar is-fixed-top is-transparent" style="
+        transform: translateY(0px);
+      ">
+  <div id="specialShadow" class="bd-special-shadow" style="opacity: 0; transform: scaleY(1);"></div>
+
+  <div class="container">
+
+  <div class="navbar-brand">
+    <a class="navbar-item" href="https://vuejsexamples.com">
+      <img src="https://vuejsexamples.com/assets/vue.png" alt="Vue.js Examples" width="38" height="38">
+    </a>
+ <a class="navbar-item " href="https://vuejsexamples.com">
+        Vue.js Examples
+      </a>
+    <div id="navbarBurger" class="navbar-burger burger" data-target="navMenuIndex">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+  <div id="navMenuIndex" class="navbar-menu">
+    <div class="navbar-start">
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link  " href="/tag/ui/">
+         Ui
+        </a>
+        <div class="navbar-dropdown is-boxed">
+<a class="navbar-item " href="/tag/scroll/">Scroll</a>
+<a class="navbar-item " href="/tag/list/">List</a>
+<a class="navbar-item " href="/tag/admin-template/">Admin-template</a>
+<a class="navbar-item " href="/tag/table/">Table</a>
+<a class="navbar-item " href="/tag/layout/">Layout</a>
+<a class="navbar-item " href="/tag/timeline/">Timeline</a>
+<a class="navbar-item " href="/tag/masonry/">Masonry</a>
+<a class="navbar-item " href="/tag/responsive/">Responsive</a>
+<a class="navbar-item " href="/tag/cards/">Cards</a>
+<a class="navbar-item " href="/tag/bootstrap/">Bootstrap</a>
+<a class="navbar-item " href="/tag/grid/">Grid</a>
+<a class="navbar-item " href="/tag/css/">Css</a>
+<a class="navbar-item " href="/tag/mobile/">Mobile</a>
+<a class="navbar-item " href="/tag/material-design/">Material-design</a>
+<a class="navbar-item " href="/tag/framework/">Framework</a>
+
+<a class="navbar-item " href="/tag/ui/">All UI</a>
+        
+        </div>
+      </div>
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link  " href="#">
+         Media
+        </a>
+        <div class="navbar-dropdown is-boxed">
+<a class="navbar-item " href="/tag/slider/">Slider</a>
+<a class="navbar-item " href="/tag/maps/">Maps</a>
+<a class="navbar-item " href="/tag/images/">Images</a>
+<a class="navbar-item " href="/tag/movie/">Movie</a>
+<a class="navbar-item " href="/tag/music/">Music</a>
+<a class="navbar-item " href="/tag/carousel/">Carousel</a>
+<a class="navbar-item " href="/tag/echarts/">Echarts</a>
+<a class="navbar-item " href="/tag/video-player/">Video Player</a>
+<a class="navbar-item " href="/tag/player/">Player</a>
+
+        </div>
+      </div>
+       <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link  " href="#">
+         Elements
+        </a>
+        <div class="navbar-dropdown is-boxed">
+<a class="navbar-item " href="/tag/wizard/">Wizard</a>
+<a class="navbar-item " href="/tag/drop/">Drop</a>
+<a class="navbar-item " href="/tag/drag/">Drag</a>
+<a class="navbar-item " href="/tag/time/">Time</a>
+<a class="navbar-item " href="/tag/icon/">Icon</a>
+<a class="navbar-item " href="/tag/circle/">Circle</a>
+<a class="navbar-item " href="/tag/rating/">Rating</a>
+<a class="navbar-item " href="/tag/dialog/">Dialog</a>
+<a class="navbar-item " href="/tag/overlay/">Overlay</a>
+<a class="navbar-item " href="/tag/tooltips/">Tooltips</a>
+<a class="navbar-item " href="/tag/popup/">Popup</a>
+<a class="navbar-item " href="/tag/alert/">Alert</a>
+<a class="navbar-item " href="/tag/svg/">Svg</a>
+
+
+	</div>
+      </div>
+             <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link  " href="#">
+         Input
+        </a>
+        <div class="navbar-dropdown is-boxed">
+<a class="navbar-item " href="/tag/text/">Text</a>
+<a class="navbar-item " href="/tag/form/">Form</a>
+<a class="navbar-item " href="/tag/select/">Select</a>
+<a class="navbar-item " href="/tag/editor/">Editor</a>
+<a class="navbar-item " href="/tag/highlighting/">Highlighting</a>
+<a class="navbar-item " href="/tag/keyboard/">Keyboard</a>
+<a class="navbar-item " href="/tag/validation/">Validation</a>
+<a class="navbar-item " href="/tag/checkboxes/">Checkboxes</a>
+<a class="navbar-item " href="/tag/picker/">Picker</a>
+<a class="navbar-item " href="/tag/input/">Input</a>
+<a class="navbar-item " href="/tag/autocomplete/">Autocomplete</a>
+<a class="navbar-item " href="/tag/markdown/">Markdown</a>
+<a class="navbar-item " href="/tag/upload/">Upload</a>
+<a class="navbar-item " href="/tag/password/">Password</a>
+<a class="navbar-item " href="/tag/todo/">Todo</a>
+<a class="navbar-item " href="/tag/type/">Type</a>
+<a class="navbar-item " href="/tag/crop/">Crop</a>
+<a class="navbar-item " href="/tag/note/">Note</a>
+<a class="navbar-item " href="/tag/quote-machine/">Quote-machine</a>
+<a class="navbar-item " href="/tag/search/">Search</a>
+<a class="navbar-item " href="/tag/checklist/">Checklist</a>
+        </div>
+      </div>
+      
+       <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link  " href="/tag/menu/">
+         Menu
+        </a>
+        <div class="navbar-dropdown is-boxed">
+<a class="navbar-item " href="/tag/dropdown/">Dropdown</a>
+<a class="navbar-item " href="/tag/click-/">Click</a>
+<a class="navbar-item " href="/tag/router/">Router</a>
+<a class="navbar-item " href="/tag/switch/">Switch</a>
+<a class="navbar-item " href="/tag/tab/">Tab</a>
+<a class="navbar-item " href="/tag/pagination/">Pagination</a>
+<a class="navbar-item " href="/tag/navigation/">Navigation</a>
+         
+         <a class="navbar-item " href="/tag/menu/">Menu</a>
+        </div>
+      </div>
+      
+       <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link  " href="/tag/menu/">
+         Components
+        </a>
+        <div class="navbar-dropdown is-boxed">
+<a class="navbar-item " href="/tag/emoji/">Emoji</a>
+<a class="navbar-item " href="/tag/progress/">Progress</a>
+<a class="navbar-item " href="/tag/toggle/">Toggle</a>
+<a class="navbar-item " href="/tag/accordion/">Accordion</a>
+<a class="navbar-item " href="/tag/notification/">Notification</a>
+<a class="navbar-item " href="/tag/qr-code/">Qr-code</a>
+<a class="navbar-item " href="/tag/documentation/">Documentation</a>
+<a class="navbar-item " href="/tag/avatar/">Avatar</a>
+<a class="navbar-item " href="/tag/modal/">Modal</a>
+<a class="navbar-item " href="/tag/loading/">Loading</a>
+<a class="navbar-item " href="/tag/clock/">Clock</a>
+<a class="navbar-item " href="/tag/calculator/">Calculator</a>
+<a class="navbar-item " href="/tag/calendar/">Calendar</a>
+<a class="navbar-item " href="/tag/pomodoro/">Pomodoro</a>
+<a class="navbar-item " href="/tag/lazyloading/">Lazyloading</a>
+
+        </div>
+      </div>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link  " href="#">
+         More
+        </a>
+        <div class="navbar-dropdown is-boxed">
+<a class="navbar-item " href="/tag/games/">Games</a>
+<a class="navbar-item " href="/tag/miscellaneous/">Miscellaneous</a>
+<a class="navbar-item " href="/tag/animation/">Animation</a>
+<a class="navbar-item " href="/tag/color/">Color</a>
+<a class="navbar-item " href="/tag/cookie/">Cookie</a>
+<a class="navbar-item " href="/tag/open-source/">Open-source</a>
+<a class="navbar-item " href="/tag/blog/">Blog</a>
+<a class="navbar-item " href="/tag/pull/">Pull</a>
+<a class="navbar-item " href="/tag/app-tag/">App-tag</a>
+<a class="navbar-item " href="/tag/chat/">Chat</a>
+<a class="navbar-item " href="/tag/social/">Social</a>
+<a class="navbar-item " href="/tag/event-handling/">Event-handling</a>
+<a class="navbar-item " href="/tag/fetchapi/">Fetchapi</a>
+<a class="navbar-item " href="/tag/background/">Background</a>
+<a class="navbar-item " href="/tag/outside/">Outside</a>
+<a class="navbar-item " href="/tag/task/">Task</a>
+<a class="navbar-item " href="/tag/client/">Client</a>
+        </div>
+      </div>
+
+
+    </div>
+
+    <div class="navbar-end">
+    <div class="gxx_search" id="bdcs">
+                <form action="//www.google.com/search" method="get" target="_blank">
+                    <input type="search" name="q" value="" placeholder="Search" />
+                    <input type="hidden" name="ie" value="UTF-8" />
+                    <input type="hidden" name="oe" value="UTF-8" />
+                    <input type="hidden" name="hl" value="en" />
+                    <input type="hidden" name="domains" value="vuejsexamples.com" />
+                    <input type="hidden" name="sitesearch" value="vuejsexamples.com" />
+                    <input type="submit" class="gxxicon" value="" />
+                  
+                </form>
+            </div>
+      
+    
+    </div>
+  </div>
+  </div>
+</nav>
+
+<section class="ggcontent hidden-xs">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5680150941998747" crossorigin="anonymous"></script>
+<!-- 1150 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:1130px;height:250px"
+     data-ad-client="ca-pub-5680150941998747"
+     data-ad-slot="3755220091"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</section>
+
+ <div class="site">
+        <div class="site-content">
+            
+<div class="container">
+    <div class="row">
+        <div class="content-column col-xl-9 col-lg-8">
+            <div class="content-area">
+                <main class="site-main">
+                        <article
+                            class="post tag-chat single u-shadow">
+                            <header class="post-header">
+            <a class="post-tag" href="/tag/chat/">Chat</a>
+    <h1 class="post-title">
+            A simple and beautiful Vue chat component backend agnostic
+    </h1>
+</header>                            <div class="post-meta">
+                                <time class="post-meta-date"
+                                    datetime="2018-07-31">
+                                    Jul 31, 2018
+                                </time>
+                                <span
+                                    class="post-meta-length">3 min read</span>
+                            </div>
+    <div class="post-media2">
+        <div
+            class="u-placeholder">
+            <a class="post-image-link" href="/a-simple-and-beautiful-vue-chat-component-backend-agnostic/">
+                <img class="post-image lazyload"
+                    data-srcset="/content/images/2018/07/vue-beautiful-chat.jpg 400w, /content/images/2018/07/vue-beautiful-chat.jpg 750w, /content/images/2018/07/vue-beautiful-chat.jpg 960w"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-sizes="auto" alt="A simple and beautiful Vue chat component backend agnostic">
+            </a>
+        </div>
+    </div>
+
+
+                            <div class="content-wrapper">
+                                <div class="post-content u-text-format">
+                                    <div class="kg-card-markdown"><h2 id="vuebeautifulchat">vue-beautiful-chat</h2>
+<p>A simple and beautiful Vue chat component backend agnostic, fully customisable and extendable.</p>
+<div class="ct-demo-links">
+<a class="ct-demo-link ct-demo-link--view" href="https://mattmezza.github.io/vue-beautiful-chat/" target="_blank" rel="nofollow">View demo</a>
+<a class="ct-demo-link ct-demo-link--download" href="https://github.com/mattmezza/vue-beautiful-chat/archive/master.zip" rel="nofollow">Download Source</a> 
+</div>
+<p>vue-beautiful-chat provides an intercom-like chat window that can be included easily in any project for free. It provides no messaging facilities, only the view component.</p>
+<p><img src="/content/images/2018/07/vue-beautiful-chat.gif" alt="vue-beautiful-chat"></p>
+<h2 id="features">Features</h2>
+<ul>
+<li>Customizeable</li>
+<li>Backend agnostic</li>
+<li>Free</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<pre><code>$ yarn add vue-beautiful-chat
+</code></pre>
+<h2 id="example">Example</h2>
+<pre><code class="language-javascript">import Chat from 'vue-beautiful-chat'
+Vue.use(Chat)
+</code></pre>
+<pre><code class="language-html">&lt;template&gt;
+  &lt;div&gt;
+    &lt;beautiful-chat
+      :agentProfile=&quot;agentProfile&quot;
+      :onMessageWasSent=&quot;onMessageWasSent&quot;
+      :messageList=&quot;messageList&quot;
+      :newMessagesCount=&quot;newMessagesCount&quot;
+      :isOpen=&quot;isChatOpen&quot;
+      :close=&quot;closeChat&quot;
+      :open=&quot;openChat&quot;
+      :showEmoji=&quot;true&quot;
+      :showFile=&quot;true&quot; /&gt;
+      &lt;a href=&quot;#&quot; @click.prevent=&quot;openChat()&quot;&gt;Open the chat window&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+<pre><code class="language-javascript">export default {
+  data() {
+    return {
+      agentProfile: {
+        teamName: 'Vue Beautiful Chat',
+        imageUrl: 'https://a.slack-edge.com/66f9/img/avatars-teams/ava_0001-34.png'
+      },
+      messageList: [],
+      newMessagesCount: 0,
+      isChatOpen: false
+    }
+  },
+  methods: {
+    sendMessage (msg) {
+      if (text.length &gt; 0) {
+        this.newMessagesCount = this.isChatOpen ? this.newMessagesCount : this.newMessagesCount + 1
+        this.messageList.push(msg)
+      }
+    },
+    onMessageWasSent (msg) {
+      this.messageList.push(msg)
+    },
+    openChat () {
+      this.isChatOpen = true
+      this.newMessagesCount = 0
+    },
+    closeChat () {
+      this.isChatOpen = false
+    }
+  }
+}
+</code></pre>
+<p>For more detailed examples see the demo folder.</p>
+<h2 id="components">Components</h2>
+<h1 id="launcher">Launcher</h1>
+<p><code>Launcher</code> is the only component needed to use vue-beautiful-chat. It will react dynamically to changes in messages. All new messages must be added via a change in props as shown in the example.</p>
+<p>Launcher props:</p>
+<table>
+<thead>
+<tr>
+<th>prop</th>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>*agentProfile</td>
+<td>object</td>
+<td>Represents your product or service's customer service agent. Fields: teamName, imageUrl</td>
+</tr>
+<tr>
+<td>*onMessageWasSent</td>
+<td>function(message)</td>
+<td>Called when a message a message is sent with a message object as an argument.</td>
+</tr>
+<tr>
+<td>*isOpen</td>
+<td>Boolean</td>
+<td>The bool indicating whether or not the chat window should be open.</td>
+</tr>
+<tr>
+<td>*open</td>
+<td>Function</td>
+<td>The function passed to the component that mutates the above mentioned bool toggle for opening the chat</td>
+</tr>
+<tr>
+<td>*close</td>
+<td>Function</td>
+<td>The function passed to the component that mutates the above mentioned bool toggle for closing the chat</td>
+</tr>
+<tr>
+<td>messageList</td>
+<td>[message]</td>
+<td>An array of message objects to be rendered as a conversation.</td>
+</tr>
+<tr>
+<td>showEmoji</td>
+<td>Boolean</td>
+<td>A bool indicating whether or not to show the emoji button</td>
+</tr>
+<tr>
+<td>showFile</td>
+<td>Boolean</td>
+<td>A bool indicating whether or not to show the file chooser button</td>
+</tr>
+<tr>
+<td>showTypingIndicator</td>
+<td>Boolean</td>
+<td>A bool indicating whether or not to show the <code>typing</code> indicator</td>
+</tr>
+<tr>
+<td>colors</td>
+<td>Object</td>
+<td>An object containing the specs of the colors used to paint the component. <a href="#faq">See here</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="messageobjects">Message Objects</h3>
+<p>Message objects are rendered differently depending on their type. Currently, only text, emoji and file types are supported. Each message object has an <code>author</code> field which can have the value 'me' or 'them'.</p>
+<pre><code class="language-javascript">{
+  author: 'them',
+  type: 'text',
+  data: {
+    text: 'some text'
+  }
+}
+
+{
+  author: 'me',
+  type: 'emoji',
+  data: {
+    code: 'someCode'
+  }
+}
+
+{
+  author: 'me',
+  type: 'file',
+  data: {
+    name: 'file.mp3',
+    url: 'https:123.rf/file.mp3'
+  }
+}
+
+</code></pre>
+<h3 id="faq">FAQ</h3>
+<details><summary>How to get the demo working?</summary>
+<p>
+<ul>
+<li><code>cd vue-beautiful-chat</code></li>
+<li><code>yarn watch</code> # this starts the compiler so everytime you edit files they get compiled</li>
+<li><code>cd demo</code></li>
+<li><code>yarn dev</code> # this starts a web server on localhost:8080 so the demo shows up - it also watches for the demo files changes</li>
+</ul>
+</p>
+</details>
+<details><summary>How can I add a feature or fix a bug?</summary>
+<p>
+<ul>
+<li>Fork the repository</li>
+<li>Fix/add your changes</li>
+<li><code>yarn build</code> on the root to have the library compiled with your latest changes</li>
+<li>create a pull request describing what you did</li>
+<li>discuss the changes with the maintainer</li>
+<li>boom! your changes are added to the main repo</li>
+<li>a release is created almost once per week 😉</li>
+</ul>
+</p>
+</details>
+<details><summary>How can I customize the colors?</summary>
+<p>
+<ul>
+<li>When initializing the component, pass an object specifying the colors used:</li>
+</ul>
+<pre><code class="language-javascript">
+let redColors = {
+  header: {
+    bg: '#D32F2F',
+    text: '#fff'
+  },
+  launcher: {
+    bg: '#D32F2F'
+  },
+  messageList: {
+    bg: '#fff'
+  },
+  sentMessage: {
+    bg: '#F44336',
+    text: '#fff'
+  },
+  receivedMessage: {
+    bg: '#eaeaea',
+    text: '#222222'
+  },
+  userInput: {
+    bg: '#fff',
+    text: '#212121'
+  }
+}
+
+&lt;beautiful-chat
+      ...
+      :colors=&quot;redColors&quot; /&gt;
+</code></pre>
+<h2 id="github">GitHub</h2>
+<div class="github-widget" data-repo="mattmezza/vue-beautiful-chat"></div></div>
+                                </div>
+                                    <div class="post-tags">
+        <a class="tag tag-chat" href="/tag/chat/"
+                title="Chat">Chat</a>
+    </div>
+                                <div class="share u-hover-wrapper">
+    <a class="share-item share-facebook u-hover-item"
+        href="https://www.facebook.com/sharer.php?u=https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/"
+        target="_blank"><i class="icon icon-facebook"></i></a>
+    <a class="share-item share-twitter u-hover-item"
+        href="https://twitter.com/intent/tweet?url=https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/&text=A%20simple%20and%20beautiful%20Vue%20chat%20component%20backend%20agnostic"
+        target="_blank"><i class="icon icon-twitter"></i></a>
+    <a class="share-item share-pinterest u-hover-item"
+        href="https://pinterest.com/pin/create/button/?url=https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/&media=&description=A%20simple%20and%20beautiful%20Vue%20chat%20component%20backend%20agnostic"
+        target="_blank"><i class="icon icon-pinterest"></i></a>
+    <a class="share-item share-linkedin u-hover-item"
+        href="https://www.linkedin.com/shareArticle?mini=true&url=https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/&title=A%20simple%20and%20beautiful%20Vue%20chat%20component%20backend%20agnostic"
+        target="_blank"><i class="icon icon-linkedin"></i></a>
+    <a class="share-item share-reddit u-hover-item"
+        href="https://reddit.com/submit?url=https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/&title=A%20simple%20and%20beautiful%20Vue%20chat%20component%20backend%20agnostic"
+        target="_blank"><i class="icon icon-reddit"></i></a>
+    <a class="share-item share-vk u-hover-item" href="https://vk.com/share.php?url=https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/&title=A%20simple%20and%20beautiful%20Vue%20chat%20component%20backend%20agnostic" target="_blank"><i class="icon icon-vk"></i></a>
+</div>                            </div>
+
+
+                        </article>	
+                        <div class="navigation">
+        <div class="navigation-item navigation-previous">
+            <img class="navigation-image lazyload u-object-fit"
+                data-srcset="/content/images/2018/07/vue-country-flag.jpg 400w, /content/images/2018/07/vue-country-flag.jpg 750w, /content/images/2018/07/vue-country-flag.jpg 960w"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-sizes="auto" alt="Vue component for country flags">
+            <span class="navigation-label">Previous Post</span>
+            <h4 class="navigation-title">Vue component for country flags</h4>
+            <a class="u-permalink" href=/vue-component-for-country-flags/></a>
+        </div>
+
+        <div class="navigation-item navigation-next">
+            <img class="navigation-image lazyload u-object-fit"
+                data-srcset="/content/images/2018/07/Frontend-for-DockerRails.jpg 400w, /content/images/2018/07/Frontend-for-DockerRails.jpg 750w, /content/images/2018/07/Frontend-for-DockerRails.jpg 960w"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-sizes="auto" alt="Single-page application (SPA) built with Vue.js">
+            <span class="navigation-label">Next Post</span>
+            <h4 class="navigation-title">Single-page application (SPA) built with Vue.js</h4>
+            <a class="u-permalink" href=/single-page-application-spa-built-with-vue-js/></a>
+        </div>
+</div>			  
+    <section class="author u-shadow">
+<h3 class="comments">Comments</h3>
+<div class="comments">
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v6.0"></script>
+<div class="fb-comments" data-href="https://vuejsexamples.com/a-simple-and-beautiful-vue-chat-component-backend-agnostic/" data-width="100%" data-numposts="5"></div>
+</div> 
+    </section>
+                        
+                    <section class="related-posts">
+            <h3 class="related-title">
+                <span class="text">You might also like...</span>
+            </h3>
+            <div class="post-feed">
+                    
+<article
+    class="post tag-app-tag tag-chat u-shadow">
+        <div class="post-media">
+        <div
+            class="u-placeholder same-height rectangle">
+            <a class="post-image-link" href="/a-chat-area-web-application-for-developers-using-vue/">
+                <img class="post-image lazyload u-object-fit"
+                    data-srcset="/content/images/2021/10/CHATUP.jpg 400w, /content/images/2021/10/CHATUP.jpg 750w, /content/images/2021/10/CHATUP.jpg 960w"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-sizes="auto" alt="A chat area web application for developers using vue">
+            </a>
+        </div>
+    </div>
+    <div class="post-wrapper">
+        <header class="post-header">
+            <a class="post-tag" href="/tag/app-tag/">App</a>
+    <h2 class="post-title">
+            <a class="post-title-link" href="/a-chat-area-web-application-for-developers-using-vue/">A chat area web application for developers using vue</a>
+    </h2>
+</header>      
+            <div class="post-excerpt">
+               A chat area web application for developers using vue
+            </div>
+   <span class="post-card-tags">24 October 2021</span>
+    </div>
+    
+
+
+</article>                    
+<article
+    class="post tag-chat tag-bot u-shadow">
+        <div class="post-media">
+        <div
+            class="u-placeholder same-height rectangle">
+            <a class="post-image-link" href="/cn466-midterm-frontend-using-vue-js/">
+                <img class="post-image lazyload u-object-fit"
+                    data-srcset="/content/images/2021/10/Snipaste_2021-10-09_21-27-47.jpg 400w, /content/images/2021/10/Snipaste_2021-10-09_21-27-47.jpg 750w, /content/images/2021/10/Snipaste_2021-10-09_21-27-47.jpg 960w"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-sizes="auto" alt="Cn466 midterm frontend using vue.js">
+            </a>
+        </div>
+    </div>
+    <div class="post-wrapper">
+        <header class="post-header">
+            <a class="post-tag" href="/tag/chat/">Chat</a>
+    <h2 class="post-title">
+            <a class="post-title-link" href="/cn466-midterm-frontend-using-vue-js/">Cn466 midterm frontend using vue.js</a>
+    </h2>
+</header>      
+            <div class="post-excerpt">
+               Cn466 midterm frontend using vue.js
+            </div>
+   <span class="post-card-tags">10 October 2021</span>
+    </div>
+    
+
+
+</article>                    
+<article
+    class="post tag-chat tag-app-tag tag-text tag-video tag-voice u-shadow">
+        <div class="post-media">
+        <div
+            class="u-placeholder same-height rectangle">
+            <a class="post-image-link" href="/an-open-source-voice-video-calling-and-text-chat-app-for-vue/">
+                <img class="post-image lazyload u-object-fit"
+                    data-srcset="/content/images/2021/09/CometChat-Kitchen.jpg 400w, /content/images/2021/09/CometChat-Kitchen.jpg 750w, /content/images/2021/09/CometChat-Kitchen.jpg 960w"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-sizes="auto" alt="An Open-source Voice &amp; Video Calling and Text Chat App for Vue">
+            </a>
+        </div>
+    </div>
+    <div class="post-wrapper">
+        <header class="post-header">
+            <a class="post-tag" href="/tag/chat/">Chat</a>
+    <h2 class="post-title">
+            <a class="post-title-link" href="/an-open-source-voice-video-calling-and-text-chat-app-for-vue/">An Open-source Voice &amp; Video Calling and Text Chat App for Vue</a>
+    </h2>
+</header>      
+            <div class="post-excerpt">
+               Open-source Voice & Video Calling and Text Chat App for Vue (JavaScript/Web)
+            </div>
+   <span class="post-card-tags">28 September 2021</span>
+    </div>
+    
+
+
+</article>            </div>
+        </section>
+
+
+       <section class="author u-shadow">
+            <section class="subscribe-form">
+                <h3 class="subscribe-form-title">Subscribe to Vue.js Examples</h3>
+                <p>Get the latest posts delivered right to your inbox</p>
+                <form method="post" action="/subscribe/" class="">
+    <input class="confirm" type="hidden" name="confirm"  /><input class="location" type="hidden" name="location"  /><input class="referrer" type="hidden" name="referrer"  />
+
+    <div class="form-group">
+        <input class="subscribe-email" type="email" name="email"  placeholder="youremail@example.com" />
+    </div>
+    <button class="" type="submit"><span>Subscribe</span></button>
+    
+<script>
+    (function(g,h,o,s,t){
+        var buster = function(b,m) {
+            h[o]('input.'+b).forEach(function (i) {
+                i.value=i.value || m;
+            });
+        };
+        buster('location', g.location.href);
+        buster('referrer', h.referrer);
+    })(window,document,'querySelectorAll','value');
+</script>
+
+</form>
+
+
+            </section>
+
+    </section>
+
+                </main>
+            </div>
+        </div>
+
+   
+
+        <div class="sidebar-column col-xl-3 col-lg-4 hidden-xs hidden-sm hidden-md">
+            <aside class="widget-area">
+    <div class="widget widget-facebook widget-no-title u-shadow">
+    <div class="fb-page" data-href="__YOUR_FACEBOOK_PAGE_URL__"
+        data-small-header="false" data-hide-cover="false"
+        data-show-facepile="true" data-hide-cta="false" data-tabs="none">
+    </div>
+</div>    <div class="widget widget-tags u-shadow">
+<div class="gg-card2">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5680150941998747" crossorigin="anonymous"></script>
+<!-- apkthing300 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:250px"
+     data-ad-client="ca-pub-5680150941998747"
+     data-ad-slot="9627773903"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+</div>
+<div class="widget widget-tags u-shadow">
+    <h4 class="widget-title">Tags</h4>
+        <div class="tag-feed">
+                <div class="tag">
+                    <a class="tag-link" href="/tag/ui/">
+                        <span class="tag-name">UI</span>
+                        <span class="tag-count">182</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/app-tag/">
+                        <span class="tag-name">App</span>
+                        <span class="tag-count">160</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/miscellaneous/">
+                        <span class="tag-name">Miscellaneous</span>
+                        <span class="tag-count">136</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/calendar/">
+                        <span class="tag-name">Calendar</span>
+                        <span class="tag-count">106</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/images/">
+                        <span class="tag-name">Images</span>
+                        <span class="tag-count">89</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/echarts/">
+                        <span class="tag-name">Charts</span>
+                        <span class="tag-count">85</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/picker/">
+                        <span class="tag-name">Picker</span>
+                        <span class="tag-count">79</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/table/">
+                        <span class="tag-name">Table</span>
+                        <span class="tag-count">78</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/editor/">
+                        <span class="tag-name">Editor</span>
+                        <span class="tag-count">77</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/scroll/">
+                        <span class="tag-name">Scroll</span>
+                        <span class="tag-count">73</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/input/">
+                        <span class="tag-name">Input</span>
+                        <span class="tag-count">68</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/slider/">
+                        <span class="tag-name">Slider</span>
+                        <span class="tag-count">64</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/games/">
+                        <span class="tag-name">Games</span>
+                        <span class="tag-count">62</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/modal/">
+                        <span class="tag-name">Modal</span>
+                        <span class="tag-count">61</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/form/">
+                        <span class="tag-name">Form</span>
+                        <span class="tag-count">60</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/admin-template/">
+                        <span class="tag-name">Admin Template</span>
+                        <span class="tag-count">58</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/select/">
+                        <span class="tag-name">Select</span>
+                        <span class="tag-count">57</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/menu/">
+                        <span class="tag-name">Menu</span>
+                        <span class="tag-count">57</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/dialog/">
+                        <span class="tag-name">Dialog</span>
+                        <span class="tag-count">55</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/loading/">
+                        <span class="tag-name">Loading</span>
+                        <span class="tag-count">51</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/layout/">
+                        <span class="tag-name">Layout</span>
+                        <span class="tag-count">50</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/notification/">
+                        <span class="tag-name">Notification</span>
+                        <span class="tag-count">49</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/tailwind-css/">
+                        <span class="tag-name">Tailwind CSS</span>
+                        <span class="tag-count">49</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/drag/">
+                        <span class="tag-name">Drag</span>
+                        <span class="tag-count">48</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/animation/">
+                        <span class="tag-name">Animation</span>
+                        <span class="tag-count">46</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/todo/">
+                        <span class="tag-name">Todo</span>
+                        <span class="tag-count">46</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/bootstrap/">
+                        <span class="tag-name">Bootstrap</span>
+                        <span class="tag-count">43</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/time/">
+                        <span class="tag-name">Time</span>
+                        <span class="tag-count">43</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/popup/">
+                        <span class="tag-name">Popup</span>
+                        <span class="tag-count">43</span>
+                    </a>
+                </div>
+                <div class="tag">
+                    <a class="tag-link" href="/tag/template/">
+                        <span class="tag-name">Template</span>
+                        <span class="tag-count">42</span>
+                    </a>
+                </div>
+        </div>
+</div>    <div class="widget widget-recent u-shadow">
+    <h4 class="widget-title">Recent Posts</h4>
+            <div class="recent-posts">
+                    <article class="recent">
+                        <header class="post-header">
+    <h5 class="post-title">
+            <a class="post-title-link" href="/a-fullstack-webdevelopment-project-in-a-university-course-of-the-fourth-semester/">A fullstack webdevelopment project in a university course of the fourth semester</a>
+    </h5>
+        <time class="post-date" datetime="2021-11-17">
+    Nov 17, 2021
+</time></header>                    </article>
+                    <article class="recent">
+                        <header class="post-header">
+    <h5 class="post-title">
+            <a class="post-title-link" href="/vue-js-energy-monitor-front-end-app/">Vue.js energy monitor front-end app</a>
+    </h5>
+        <time class="post-date" datetime="2021-11-17">
+    Nov 17, 2021
+</time></header>                    </article>
+                    <article class="recent">
+                        <header class="post-header">
+    <h5 class="post-title">
+            <a class="post-title-link" href="/a-simple-but-beautify-weather-app-using-vue/">A Simple but beautify weather app using Vue</a>
+    </h5>
+        <time class="post-date" datetime="2021-11-17">
+    Nov 17, 2021
+</time></header>                    </article>
+                    <article class="recent">
+                        <header class="post-header">
+    <h5 class="post-title">
+            <a class="post-title-link" href="/a-simple-vue-app-using-the-nasa-api/">A simple Vue app using the NASA API</a>
+    </h5>
+        <time class="post-date" datetime="2021-11-17">
+    Nov 17, 2021
+</time></header>                    </article>
+                    <article class="recent">
+                        <header class="post-header">
+    <h5 class="post-title">
+            <a class="post-title-link" href="/resources-to-help-you-enter-and-perhaps-win-the-imagine-cup-a-worldwide-event-by-microsoft/">Resources to help you enter, and perhaps win, the Imagine Cup, a worldwide event by Microsoft</a>
+    </h5>
+        <time class="post-date" datetime="2021-11-17">
+    Nov 17, 2021
+</time></header>                    </article>
+            </div>
+</div>
+
+<div class="widget widget-recent u-shadow">
+<div class="gg-card3">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5680150941998747" crossorigin="anonymous"></script>
+<!-- 300X600 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:600px"
+     data-ad-client="ca-pub-5680150941998747"
+     data-ad-slot="3460995508"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+</div></aside>        </div>
+    </div>
+</div>
+    <link rel="stylesheet" href="/assets/built/prism.css?v=4ce7fc8143">
+        </div>
+        <footer class="site-footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="social">
+            </div>
+            <div class="copyright">
+                Powered by <a href="https://vuejsexamples.com" target="_blank">Vue.js Examples</a>
+            </div>
+        </div>
+    </div>
+</footer>    </div>
+<script src="https://static.vuejsexamples.com/js/jquery-3.2.1.min.js"></script>
+    <script src="https://static.vuejsexamples.com/built/main.min.js"></script>
+<script type="text/javascript" src="https://static.vuejsexamples.com/js/prism.js?v=4882949ed5"></script>
+<script src="https://static.vuejsexamples.com/js/nav.js?v=da972"></script>
+    
+    <script type="text/javascript">
+var links = document.querySelectorAll("a");
+for (var i = 0; i < links.length; i++) {
+    if (links[i].hostname != window.location.hostname) {
+        links[i].target = "_blank";
+        links[i].rel = "noopener";
+        links[i].rel = "nofollow";        
+    }
+}
+</script>
+<script type="text/javascript">(function(){window['__CF$cv$params']={r:'6af8fc14aa4a4ae6',m:'kYslO1RKdJ8J4NmEA8nzdYrwpJYoR4FVzmGUDrXjdHA-1637152377-0-AcDvKd9HgNrtE60b8Mq4k3NPcgXZIqhbEGQJxgQrJ18HEBOCrRh/cMq/Usogu5oE8jn6X5KxWmGSf33SxaObRMRzDYndyw66Avsys8IQr9+m2p/wxM+joUJ1ISJoVHS+HL31CE1b8VBJ9v33M+YQ2fChT6BOABKU7QHtiZgQkoGv+eTXHZ4m/an+a35JHlXqyA==',s:[0xf671f8decb,0x85e4c4be4c],u:'/cdn-cgi/challenge-platform/h/g'}})();</script></body>
+</html>

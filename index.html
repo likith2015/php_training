@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vue.js Employee CRUD</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.15/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div id="app" class="container mt-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Employee Details</h2>
+        <button class="btn btn-primary" @click="showModal = true">Add Employee</button>
+    </div>
+
+    <!-- Employee Table -->
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>User ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Address</th>
+                <th>Password</th><th>Status</th><th>Created</th><th>Modified</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr v-for="user in users" :key="user.id">
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.mobile }}</td>
+                <td>{{ user.address }}</td>
+                <td>{{ user.password }}</td>
+                <td>{{ user.status }}</td>
+                <td>{{ user.created_date }}</td>
+                <td>{{ user.modified_date }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Modal -->
+    <div class="modal" tabindex="-1" :class="{show: showModal}" style="display:block" v-if="showModal">
+        <div class="modal-dialog">
+            <form @submit.prevent="saveUser" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Employee</h5>
+                    <button type="button" class="btn-close" @click="showModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <input v-model="form.name" class="form-control mb-2" placeholder="Name" required>
+                    <input v-model="form.email" class="form-control mb-2" placeholder="Email" type="email" required>
+                    <input v-model="form.number" class="form-control mb-2" placeholder="Mobile" required>
+                    <input v-model="form.address" class="form-control mb-2" placeholder="Address" required>
+                    <input v-model="form.password" class="form-control mb-2" placeholder="Password" type="password" required>
+                    <input v-model="form.status" class="form-control mb-2" placeholder="Status" type="number" required>
+                    <input v-model="form.create_date" class="form-control mb-2" type="date" required>
+                    <input v-model="form.modify_date" class="form-control mb-2" type="date" required>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @click="showModal = false">Close</button>
+                    <button class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+    data() {
+        return {
+            users: [],
+            showModal: false,
+            form: {
+                name: '',
+                email: '',
+                number: '',
+                address: '',
+                password: '',
+                status: '',
+                create_date: '',
+                modify_date: '',
+                action: 'add'
+            }
+        };
+    },
+    mounted() {
+        this.fetchUsers();
+    },
+    methods: {
+        fetchUsers() {
+            axios.get('crud.php', {
+                params: { action: 'list' }
+            }).then(res => {
+                this.users = res.data.users;
+            });
+        },
+        saveUser() {
+            const formData = new FormData();
+            for (let key in this.form) {
+                formData.append(key, this.form[key]);
+            }
+
+            axios.post('crud.php', formData)
+                .then(res => {
+                    if (res.data.success) {
+                        alert("User added successfully");
+                        this.showModal = false;
+                        this.resetForm();
+                        this.fetchUsers();
+                    } else {
+                        alert("Failed to add user");
+                    }
+                });
+        },
+        resetForm() {
+            this.form = {
+                name: '',
+                email: '',
+                number: '',
+                address: '',
+                password: '',
+                status: '',
+                create_date: '',
+                modify_date: '',
+                action: 'add'
+            };
+        }
+    }
+}).mount('#app');
+</script>
+</body>
+</html>

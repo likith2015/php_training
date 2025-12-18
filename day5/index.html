@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+<h2 style="text-align: center;">CUSTOMER DATA</h2>
+    <div >
+        <table  class="table table-success table-striped-columns">
+            <thead>
+                <tr>
+                    <td id="cusname" class>Name:</td>
+                    <td id="cusage" class>AGE:</td>
+                    <td id="cusgender" class>Gender:</td>
+                    <td id="cusdob" class>DOB</td>
+                    <td id="cusdish" class>Favorate Dish:</td>
+                    <td>Data changes:</td>
+                </tr>
+            </thead>
+            <tbody id="data">
+            </tbody >
+        </table >
+        <!-- <button > </button> -->
+    </div>
+    <!-- add popup -->
+     <!-- Button trigger modal -->
+      <div  class="d-grid gap-2 col-6 mx-auto">
+          <button style="border-radius: 25px;" type="button" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#add_details_modal" onclick="open_add_form()">
+              Add Customer
+          </button>
+      </div>
+
+<!-- Modal -->
+<div class="modal fade" id="add_details_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addModalLabel">Add User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+         <!-- <table>
+            <tr>
+               <td> -->
+                <div class="mb-3 row">
+                   <label for="name:" class="col-sm-2 col-form-label">Name:</label>
+                <!-- </td>
+                <td> -->
+                    <div class="col-sm-10">
+                        <input class="form-control form-control-sm" type="text" placeholder="enter name" id="add_name" >
+                    </div>
+                </div>
+                <!-- </td>
+            </tr>
+            <tr> -->
+               <!-- <td>  -->
+                <div class="mb-3 row">
+                <label for="age" class="col-sm-2 col-form-label">AGE:</label></td>
+                <!-- <td> -->
+                    <div class="col-sm-10"><input type="number" placeholder="enter age" id="add_age" class="form-control form-control-sm"></div>
+                <!-- </td> -->
+                 </div>
+            <!-- </tr>
+            <tr> -->
+                <div class="mb-3 row"><label for="" class="col-sm-2 col-form-label">Gender:</label> 
+                    <div class="col-sm-10">
+                <input type="radio" id="male" value="male" name="gender"><label for="male">male</label> 
+                <input type="radio" id="female" value="female" name="gender"><label for="female"> female</label>
+                </div>
+                </div>
+            <!-- </tr>
+            <tr> -->
+               <div class="mb-3 row"><label class="col-sm-2 col-form-label">DOB:</label>
+                <div class="col-sm-10"><input type="date" placeholder="dd-mm-yyyy" id="add_date" class="form-control form-control-sm"></div>
+                </div>
+           
+                 <div class="mb-3 row">
+              <label for="add_dish">favorate Dish:</label>
+                    <!-- <div class="col-sm-10"> -->
+                    <select name="dish"  id="add_dish" class="form-control form-control-sm">
+                    <option value="biryani">biryani</option>
+                    <option value="fried rice">fried rice</option>
+                    <option value="panner">pan      ner</option>
+                    </select>
+               </div>
+<!--             
+            </tr>     
+        </table> -->
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="add_details()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="edit_details_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editModalLabel">Edit User Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+         <table>
+            <tr>
+               <td>
+                   <label for="name:">Name:</label>
+                </td>
+                <td>
+                    <input type="text" placeholder="enter name" id="edit_name">
+                </td>
+            </tr>
+            <tr>
+               <td> <label for="age">AGE:</label></td>
+                <td><input type="number" placeholder="enter age" id="edit_age"></td>
+            </tr>
+            <tr>
+                <td> <label for="">Gender:</label> </td>
+                <td><input type="radio" id="edit_male" value="male" name="edit_gender"><label for="edit_male"> male</label></td>
+                <td> <input type="radio" id="edit_female" value="female" name="edit_gender"><label for="edit_female">female</label></td>
+            </tr>
+            <tr>
+               <td> <label>DOB:</label></td>
+                <td><input type="date" placeholder="dd-mm-yyyy" id="edit_date"></td>
+            </tr>
+            <tr>
+               <td> <label>favorate Dish:</label></td>
+                <td><select name="dish"  id="edit_dish">
+                    <option value="biryani">biryani</option>
+                    <option value="fried rice">fried rice</option>
+                    <option value="panner">panner</option>
+                </select></td>
+            </tr> 
+        </table>
+      </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="edit_details()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script>
+        let data=document.getElementById("data");
+        // let age=document.getElementById("age");
+        // let gender=document.getElementById("gender");
+        // let dob=document.getElementById("dob");
+        // let dish=document.getElementById("dish");
+        var myModal = new bootstrap.Modal(document.getElementById('add_details_modal'));
+        var editModal = new bootstrap.Modal(document.getElementById('edit_details_modal'));
+
+        var ob=[
+            {  
+                 name:"likith",
+                age:21,
+                gender:"male",
+                dob:"2003-10-12",
+                dish:"biryani"
+            
+            },
+            {  
+                 name:"satish",
+                age:22,
+                gender:"male",
+                dob:"2025-07-12",
+                dish:"biryani"
+            
+            },
+            {  
+                name:"satya",
+                age:21,
+                gender:"female",
+                dob:"2003-11-08",
+                dish:"biryani"
+            
+            },
+        ]
+
+        function load_list(){ 
+            data.innerHTML="";
+            for(let i=0;i<ob.length;i++){
+                let tr=document.createElement("tr");
+                tr.innerHTML=`<td> ${ob[i]["name"]}</td><td> ${ob[i]["age"]}</td><td> ${ob[i]["gender"]}</td> <td> ${ob[i]["dob"]}</td> <td>${ob[i]["dish"]}</td>
+               <td> <button class="btn btn-sm btn-success" onclick="open_edit_details(${i})">EDIT</button>  <button class="btn btn-sm btn-warning" onclick="delete_details(${i})"> X </button></td>`;
+                data.appendChild(tr);
+            }
+        }
+        function open_add_form(){
+            myModal.show();
+        }
+
+        load_list();
+
+        function add_details(){
+            let name=document.getElementById("add_name").value;
+            let age=document.getElementById("add_age").value;
+            let gender=document.getElementsByName("gender");
+            let gendervalue;
+            for(let i=0;i<gender.length;i++)
+            {
+                if(gender[i].checked==true)
+                gendervalue=gender[i].value;
+            }   
+            let date=document.getElementById("add_date").value;
+            let dish=document.getElementById("add_dish").value;
+            if(!name||!age||!gender||!date||!dish){
+                alert("enter correct details");
+                document.getElementById("add_name").value="";
+                document.getElementById("add_age").value="";
+                for(let i=0;i<gender.length;i++){
+                    if(gender[i].checked==true)
+                    gender[i].checked=false;
+                }
+                document.getElementById("add_date").value="";
+                document.getElementById("add_dish").value="";
+                return false;
+            } else {
+                ob.push({
+                    name:name,
+                    age:age,
+                    gender:gendervalue,
+                    dob:date,
+                    dish:dish
+                });
+                document.getElementById("add_name").value="";
+                document.getElementById("add_age").value="";
+                for(let i=0;i<gender.length;i++){
+                    if(gender[i].checked==true)
+                    gender[i].checked=false;
+                }
+                document.getElementById("add_date").value="";
+                document.getElementById("add_dish").value="";
+            }
+            myModal.hide();
+            load_list();
+        }
+
+        let editing_detail_index;
+        function open_edit_details(i){
+            editing_detail_index=i; 
+            console.log(ob[i]);
+            editModal.show();   
+            document.getElementById("edit_name").value = ob[i].name;
+            document.getElementById("edit_age").value = ob[i].age;
+            if(ob[i].gender=="male"){
+                document.getElementById("edit_male").checked = true;
+            }
+            else{
+                document.getElementById("edit_female").checked = true;
+            }
+            document.getElementById("edit_date").value = ob[i].dob;
+            document.getElementById("edit_dish").value = ob[i].dish;
+        }
+
+        function delete_details(i){
+            ob.splice(i,1);
+            load_list();
+        }
+
+        function edit_details(){
+            let ename=document.getElementById("edit_name").value;
+            let eage= document.getElementById("edit_age").value;
+            let edate=document.getElementById("edit_date").value;
+            let edish=document.getElementById("edit_dish").value;
+            let gender=document.getElementsByName("edit_gender");
+            let egender;
+            for(e of gender){
+                if(e.checked==true)
+                    egender=e.value;
+            }
+            ob[editing_detail_index]={
+                name:ename,
+                age:eage,
+                dob:edate,
+                dish:edish,
+                gender:egender
+
+            }
+           editModal.hide();
+           load_list();
+            
+        }
+    </script>
+</body>
+</html>

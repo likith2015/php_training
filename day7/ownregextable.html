@@ -1,0 +1,185 @@
+<div><textarea id="one" > Want to sell your used car?
+Over 2.5 million used car buyers visit our site every month looking for a used car!
+Largest number of genuine buyersYour used car stays listed till the car is soldSpeedy and easy car selling processGet buyers detail via SMS and Email
+Sell your car</textarea></div>
+ 
+<div><textarea id="regex" ></textarea></div>
+ 
+<div><input type="button" value="search" onclick="searchnow()" ></div>
+<div><input type="button" value="Find Links" onclick="searchAnchors()" ></div>
+<div><input type="button" value="Find Cities" onclick="searchCities()" ></div>
+<div><input type="button" value="get films" onclick="get_films()" ></div>
+ 
+ 
+<pre id="reg_res"></pre>
+<pre id="reg_res2"></pre>
+<div id="films"> </div>
+ 
+<script>
+   var res,resu1,resu2;
+
+   res=resu1=resu2=10;
+   console.log(res);
+   console.log(resu2);
+
+   
+//     function get_films(){
+ 
+//     var txt = document.getElementById("one").value;
+//     // var reg = document.getElementById("regex").value;
+//     // var vre = new RegExp( reg, "g" );
+//     var vre=/<table class="wikitable plainrowheaders sortable">(.*?)<\/table>/gis;
+//     res=txt.match(vre);
+//     // console.log(res[0]);
+ 
+//     vre=/<td>(.*?)<\/td>/gis;
+//     resu1=res[0].match(vre);
+//     // console.log(resu1);
+//     // vre=/>(.*?)</gis;
+// //    resu2=resu1.match(vre);
+// //    console.log(resu2); 
+//       vre=  ">(.*?)<";
+//       vre= new RegExp( vre,"gis");
+//       for(let i=0;i<resu1.length;i++){
+//             console.log(resu1[i].matchall(vre));
+//         }
+ 
+ 
+// }
+
+function get_films() {
+    var txt = document.getElementById("one").value;
+
+    // Match all rows
+    var rowRegex = /<tr>\s*<td[^>]*>(.*?)<\/td>\s*<td[^>]*>.*?<a[^>]*>(.*?)<\/a>/gis;
+    var matches;
+    var results = [];
+
+    while ((matches = rowRegex.exec(txt)) !== null) {
+        let year = matches[1].trim();
+        let film = matches[2].trim();
+        results.push({ year, film });
+    }
+
+    // Output
+    results.forEach(entry => {
+        console.log(`Year: ${entry.year}, Film: ${entry.film}`);
+    });
+}
+
+ 
+ 
+
+ 
+function searchCities(){
+    var txt = document.getElementById("one").value;
+ 
+    var re = /\<select class\=\"inp ver_slct\" name\=\"ucity\" id\=\"ucity\"(.*?)\<\/select\>/ism;
+ 
+        // <table class\=\"wikitable plainrowheaders sortable\">
+    res = txt.match(re);
+    if( res == null ){
+        alert("no match found");
+        return;
+    }
+    // console.log( res[0] );
+    txt = res[0];
+ 
+    var ref = /\<option(.*?)\>(.*?)\<\/option\>/gms;
+    res = txt.match(ref);
+    var cities = [];
+    for(var i=0;i<res.length;i++){
+        // console.log( res[i] );
+        var ref = /value=\"(.*?)\"/ms;
+        var res1 = res[i].match( ref );
+        console.log( res1 );
+        var ref = /\>(.*?)\</ms;
+        var res2 = res[i].match( ref );
+        // console.log( res2 );
+        if( res1 != null && res2 != null ){
+            cities.push({
+                "id": res1[1],
+                "city": res2[1]
+            });
+        }
+    }
+ 
+    // console.log( cities );
+ 
+}
+function searchnow(){
+ 
+    var txt = document.getElementById("one").value;
+    var reg = document.getElementById("regex").value;
+ 
+    var vre = new RegExp( reg, "gis" );
+    console.log(vre);
+   
+    var res = txt.match( vre );
+ 
+    console.log( res );
+ 
+    document.getElementById("reg_res").innerText = JSON.stringify(res,null,4)   ;
+ 
+}
+ 
+function searchAnchors(){
+ 
+    var txt = document.getElementById("one").value;
+    var reg = document.getElementById("regex").value;
+ 
+    var vre = new RegExp( reg, "g" );
+    vre = /\<a(.*?)href\=\"(.*?)\"(.*?)\>/gms;
+    var res = txt.match( vre );
+ 
+    console.log( res );
+ 
+    var links = [];
+    var newcarlinks = [];
+ 
+    for(var i=0;i<res.length;i++){
+        console.log(i);
+        console.log(res[i]);
+        var re = /href=\"(.*?)\"/;
+        var res1 = res[i].match(re);
+        console.log(res1);
+        var link = ""; var title = ""; var title2 = "";
+        if( res1 != null ){
+            link= res1[1];
+        }
+        var re = /title=\"(.*?)\"/;
+        var res1 = res[i].match(re);
+        console.log(res1);
+        if( res1 != null ){
+            title= res1[1];
+        }
+ 
+        var re = /a>\"(.*?)\"<\/a>/;
+        var res1 = res[i].match(re);
+        console.log(res1);
+        if( res1 != null ){
+            title2= res1[1];
+        }
+ 
+        var re = /ncpalink2/;
+        var res1 = res[i].match(re);
+        console.log(res1);
+        if( res1 != null ){
+            newcarlinks.push({
+                "link": link, "title": title,"title2":title2
+            })
+        }
+ 
+ 
+        links.push({
+            "link": link, "title": title,"title2":title2
+        })
+    }
+ 
+    document.getElementById("reg_res").innerText = JSON.stringify(links,null,4)   ;
+    document.getElementById("reg_res2").innerText = JSON.stringify(newcarlinks,null,4)   ;
+ 
+}
+ 
+ 
+</script>

@@ -1,0 +1,10 @@
+.container{
+    width:80% ;
+    height:400px;
+display:flex;
+flex-direction:column-reverse;
+flex-wrap: nowrap;
+justify-content:center;
+
+
+}

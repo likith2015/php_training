@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue State-City-Colleges</title>
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <!-- <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script> -->
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <script src="evaluation.js"></script>
+</head>
+<body>
+    <div id="app">
+        <ul><div >
+                <li v-for="category,i in template">
+                    <div class="d-flex justify-content-between">
+                        <h4 class="fs-5 text-primary">{{category.group}}</h4>
+                        <h4 class="fs-5 text-primary">cost:</h4>
+                    </div>
+                    <ul>
+                        <!-- <li v-for="cat,i in category.categories">{{cat.name}}</li> -->
+                        <div v-for="cat,i in category.categories" class="accordion" :id="'accordionExample' + cat.id">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" :id="'heading' + i">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" :data-bs-target="'#collapse' + cat.id" aria-expanded="false" :aria-controls="'collapse'+cat.id">
+                                {{cat.name}}
+                                </button>
+                                </h2>
+                                <div :id="'collapse' + cat.id" class="accordion-collapse collapse" :data-bs-parent="'#accordionExample' + cat.id">
+                                    <div class="accordion-body">
+ 
+                                        <div class="card-body p-0">
+                                            <div class="row no-gutters">
+                                                <div class="col-1 p-2">&nbsp;</div>
+                                                <div class="col-2 "><b>Part</b></div>
+                                                <div class="col-1 p-2">&nbsp;</div>
+                                                <div class="col-3 p-2"><b>Options</b></div>
+                                                <div class="col-1 p-2">&nbsp;</div>
+                                                <div class="col-2 p-2 text-left"><b style="margin-left: 0px;">RF cost</b></div>
+                                                <div class="col-2 p-2 text-left"><b style="margin-left: 0px;">Remarks</b></div>
+                                            </div>
+                                            <div>
+                                                <div class="row no-gutters" v-for="item,i in cat.items">
+                                                    <!-- {{item}} -->
+                                                    <div class="col-1 p-2">{{i + 1}}</div>
+                                                    <div class="col-2 p-2"><b>{{item.name}}</b></div>
+                                                    <div class="col-1 p-2">&nbsp;</div>
+                                                    <div class="col-2  d-flex">
+                                                        <div class="col-12 p-2">
+                                                            <input type="radio" value="ok" v-model="item.selected">Ok
+                                                            <input type="radio" value="notok" v-model="item.selected">Not Ok
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-2 d-flex">
+                                                        <div class="col-6 p-2">                                                                                                            
+                                                            <div v-if="item.selected == 'notok'">                                                            
+                                                                <div v-for="option,optk in  item.notok"><input type="checkbox" name="" id="">{{option.name}}</div>
+                                                            </div>
+                                                            <div v-if="item.selected == 'ok'">                                                            
+                                                                <div v-for="okoption,optk2 in  item.ok"><input type="checkbox" name="" id="">{{okoption.name}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="col-1 p-2">&nbsp;</div> -->
+                                                    <div class="col-2 p-2 text-left">
+                                                        <input v-if="item.selected == 'notok' " v-model="item.rf_cost   " type="text" placeholder="RF Cost" v-on:input=`calrfcost(item.rf_cost)`>
+                                                        <!-- {{item.rf_cost}} -->
+                                                       
+                                                    </div>                                                                                            
+                                                    <div class="col-2 p-2 text-left">
+                                                        <textarea v-model="item.remarks"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                       
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+               
+            </div>  
+        </ul>
+        </ul>
+       
+ 
+    </div>
+                                                <script>
+                                                    // Vue.prototype.$rf_total = 0;  
+                                                        app.config.globalProperties.$rf_total = 0; 
+
+                                                    console.log(template)
+                                                    const app = Vue.createApp({
+                                                            data: function() {
+                                                                return {
+                                                                template:template ,
+                                                                // rf_cost: 0,
+                                                            
+                                                                }
+                                                            },
+                                                            methods:{       
+                                            
+                                                                calrfcost:function(rf_cost){
+                                                                    this.$rf_total+=rf_cost;
+                                                                    console.log(rf_total);
+                                                                    
+                                                                }
+                                                            }
+                                                        }).mount("#app");
+                                                </script>
+                                                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+                                                    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+                                                    crossorigin="anonymous"></script>
+</body>
+</html>
+ 

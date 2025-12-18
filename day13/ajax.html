@@ -1,0 +1,33 @@
+
+
+
+
+<script>
+
+//     const promise = new Promise((resolve, reject) => {
+//         setTimeout(() => resolve("Done!"), 2000);
+//     });
+
+// promise.then((value )=> console.log(value));   
+// console.log("kjndujf");
+
+  </script>
+  <script>
+
+      function waitOneSecond() {
+          return new Promise((resolve) => {
+              setTimeout(() => {
+                  resolve("✅ Done waiting 1 second!");
+                }, 1000);
+            });
+        }
+        
+        async function run() {
+            console.log("⏳ Waiting...");
+            const message = await waitOneSecond();
+            console.log(message);
+            console.log("🎉 Finished!");
+        }
+        
+        run();
+    </script>

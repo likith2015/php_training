@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+
+<form action="" onsubmit="validate()">
+
+<label for="usern">username:</label>
+<input type="text" name="" id="usern">
+
+<label for="email">email id:</label>
+<input type="text" name="" id="email">
+
+<label for="password">password:</label>
+<input type="text" name="" id="password">
+
+<input type="submit" value="Submit">
+
+</form>
+<script>
+    validate() {
+let username=document.getElementById("usern").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+if(email==="" || password===""){
+
+    alert("please enter valid email or password");
+}
+if(email.length<=3){
+
+    alert("email id should be of min 6 letters");
+}
+if(password.length<=3){
+
+    alert("password should be of min 6 letters");
+}
+    }
+
+
+
+</script>
+
+
+
+
+</body>
+</html>

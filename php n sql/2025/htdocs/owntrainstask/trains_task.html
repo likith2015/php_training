@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trains Search</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.15/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div>
+        <form action="handle.php" method="POST" enctype="multipart/form-data">
+            <input type="file" name="uploaded_file">
+            <button type="submit">Upload File</button>
+        </form>
+    </div>
+    <div id="app" class="p-3">
+        <div class="d-flex gap-3 mb-3">
+
+            <!-- FROM station -->
+            <div style="position: relative;">
+                <label>From:</label>
+                <input type="text" class="form-control mb-1" 
+                       v-model="from_inp" 
+                       @input="search_station(from_inp, 'from')" 
+                       placeholder="Type source station...">
+                <ul v-if="from_users.length" class="list-group" style="position: absolute; width: 100%; z-index: 999;">
+                    <li class="list-group-item" 
+                        v-for="user in from_users" 
+                        :key="user['Station Code']"
+                        @click="select_station(user['Station Name'], 'from')">
+                        {{ user["Station Name"] }}
+                    </li>
+                </ul>
+            </div>
+
+            <!-- TO station -->
+            <div style="position: relative;">
+                <label>To:</label>
+                <input type="text" class="form-control mb-1" 
+                       v-model="to_inp" 
+                       @input="search_station(to_inp, 'to')" 
+                       placeholder="Type destination station...">
+                <ul v-if="to_users.length" class="list-group" style="position: absolute; width: 100%; z-index: 999;">
+                    <li class="list-group-item" 
+                        v-for="user in to_users" 
+                        :key="user['Station Code']"
+                        @click="select_station(user['Station Name'], 'to')">
+                        {{ user["Station Name"] }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div>
+            <button class="btn btn-primary" @click="find_trains(from_inp, to_inp)">Find Trains</button>
+        </div>
+
+        <!-- Train results -->
+        <table class="table table-bordered mt-3" v-if="trains.length">
+            <thead>
+                <tr>
+                    <th>Train No</th>
+                    <th>Train Name</th>
+                    <th>Departure Time</th>
+                    <th>Arrival Time</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Distance (km)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="train in trains" :key="train['Train No']">
+                    <td>{{ train['Train No'] }}</td>
+                    <td>{{ train['Train Name'] }}</td>
+                    <td>{{ train['Departure Time'] }}</td>
+                    <td>{{ train['Arrival Time'] }}</td>
+                    <td>{{ train['Source Station'] }}</td>
+                    <td>{{ train['Destination Station'] }}</td>
+                    <td>{{ train['Distance'] }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    from_inp: "",
+                    to_inp: "",
+                    from_users: [],
+                    to_users: [],
+                    trains: []
+                }
+            },
+            mounted(){
+                // this.load();
+            },
+            methods: {
+                load(){
+                    axios.get('handle.php?action=load_data').
+                    then(res=> {
+                        if(res.data.success){
+                            console.log("success fully reloaded");
+                        }
+                        else{
+                            console.log("not reloaded");
+
+                        }
+                    });
+                },
+                search_station(inp, type) {
+                    if (!inp) {
+                        if (type === 'from') this.from_users = [];
+                        if (type === 'to') this.to_users = [];
+                        return;
+                    }
+                    axios.get('trains_task.php', {
+                        params: { action: 'from_station', input: inp }
+                    })
+                    .then(res => {
+                        if (res.data && Array.isArray(res.data.users)) {
+                            if (type === 'from') this.from_users = res.data.users;
+                            if (type === 'to') this.to_users = res.data.users;
+                        }
+                    });
+                },
+                select_station(name, type) {
+                    if (type === 'from') {
+                        this.from_inp = name;
+                        this.from_users = [];
+                    }
+                    if (type === 'to') {
+                        this.to_inp = name;
+                        this.to_users = [];
+                    }
+                },
+                find_trains(from, to) {
+                    axios.get('trains_task.php', {
+                        params: { action: 'trains', input1: from, input2: to }
+                    })
+                    .then(res => {
+                        this.trains = res.data.trains || [];
+                    });
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>

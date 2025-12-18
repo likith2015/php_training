@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="prob1.css">
+</head>
+<body>
+
+    <h1>calculating simple interest for the given input</h1>
+    <label for="principle">principle amount</label>
+    <input type="number" id="principle">
+
+    <label for="rate">interest</label>
+    <input type="number" id="rate">
+
+    <label for="time">time</label>
+    <input type="number" id="time">
+
+    <button onclick="calsi()">simple interest</button>
+
+     <div id="result"> result </div>
+    
+    
+    <script>
+         
+        function calsi()
+        {
+            let p=parseInt(document.getElementById("principle").value);
+            let t=parseInt(document.getElementById("time").value);
+            let r=parseInt(document.getElementById("rate").value);
+            
+            let si=(p*t*r)/100;
+
+            document.getElementById("result").innerHTML=si;
+        }   
+        
+    </script>
+</body>
+</html>

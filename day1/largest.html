@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="number" id="inp1">
+    <input type="number" id="inp2">
+    <input type="text" id="inp3">
+    <button onclick="largestnumber()">submit</button>
+    <div id="result">result here!</div>
+
+<script>
+
+    
+    function largestnumber(){
+        let a= parseInt(document.getElementById("inp1").value);
+    let b= parseInt(document.getElementById("inp2").value);
+    let c= parseInt(document.getElementById("inp3").value);
+    let result=document.getElementById("result");     
+    if(a>b && a>c){
+            result.innerHTML="a is the greatest";
+    }
+    else if(b>a && b>c)
+    {
+        result.innerHTML="b is the greatest";
+
+    }
+    else{
+        result.innerHTML="c is the greatest";
+    }
+        }
+
+
+
+    </script>
+
+
+
+
+</body>
+</html>

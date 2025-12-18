@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.global.prod.js" ></script>
+
+    
+</head>
+<body>
+    <script src="film_collection_records.js"></script>
+
+    <div id="app">
+        <parsetree v-bind:film_data="film_data"></parsetree>
+    </div>
+
+    <script>
+
+
+        const parsetree={
+
+            props:["film_data"],
+            template:
+            // "f2":[{"v":"Untouchable","t":"s"},{"v":"Intouchables","t":"s"}
+            `<div>
+                <ul>
+                    <li v-for="v, k in film_data" >
+                        <div v-if="typeof(v)=='object'" >
+                            <div>{{ k }}: </div>
+                            <parsetree  v-bind:film_data="v" ></parsetree>
+                        </div>
+                        <div v-else >
+                           {{ k }} : {{ v }}</div>
+                    </li>
+                </ul>
+            </div>`
+        }
+        const app=Vue.createApp({
+            data(){
+                return{
+                    film_data:film_data,
+                }
+            },
+
+        });
+        app.component("parsetree",parsetree);
+        app.mount("#app");
+
+
+    </script>
+
+    
+</body>
+</html>

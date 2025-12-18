@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.global.prod.js" ></script>
+
+</head>
+<body>
+    <div id="app">
+    <div>
+      <input type="button" value="Add_Record" v-on:click="open_add_form = true">
+    </div>
+    <br>
+    <table border="1" width="50%" style="border-collapse: collapse;">
+        <thead>
+        <tr>
+          <th>Name</th>
+          <th>Id</th>
+          <th>Salary</th>
+          <th>Place</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+         <tr v-for="(employee, index) in employee_list" :key="index">
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.salary }}</td>
+          <td>{{ employee.place }}</td>
+          <td><input type="button" value="Edit" v-on:click="do_open_edit_form(index)"></td>
+          <td><input type="button" value="Delete" v-on:click="delete_employee(index)"></td>
+        </tr>
+      </tbody>
+      </table>
+      
+
+      <div v-if="open_add_form">
+      <table border="1" style="margin-top: 10px;">
+        <tr>
+          <td><b>Add Record</b> <input type="button" value="X" style="float:right" v-on:click="open_add_form = false"></td>
+        </tr>
+        <tr><td>Name: <input type="text" v-model="add_name" placeholder="Add Name"></td></tr>
+        <tr><td>Salary: <input type="text" v-model="add_salary" placeholder="Add Salary"></td></tr>
+        <tr><td>Id: <input type="text" v-model="add_id" placeholder="Add ID"></td></tr>
+        <tr><td>Place: <input type="text" v-model="add_place" placeholder="Add Place"></td></tr>
+        <tr><td><input type="button" value="Add Record" v-on:click="add_employee"></td></tr>
+      </table>
+    </div>
+
+      <!-- Edit Form -->
+    <div v-if="open_edit_form">
+      <table border="1" style="margin-top: 10px;">
+        <tr>
+          <td><b>Edit Record</b> <input type="button" value="X" style="float:right" v-on:click="open_edit_form = false"></td>
+        </tr>
+        <tr><td>Name: <input type="text" v-model="edit_name"></td></tr>
+        <tr><td>Id: <input type="text" v-model="edit_id"></td></tr>
+        <tr><td>Salary: <input type="text" v-model="edit_salary"></td></tr>
+        <tr><td>Place: <input type="text" v-model="edit_place"></td></tr>
+        <tr><td><input type="button" value="Save Changes" v-on:click="edit_employee"></td></tr>
+      </table>
+    </div>
+
+  </div>
+
+        <script>
+            const app=Vue.createApp({
+            
+            data: function(){
+                return{
+
+                    add_name: "",
+                    add_id: "",
+                    add_salary: "",
+                    add_place: "",
+                    edit_name: "",
+                    edit_id: "",
+                    edit_salary: "",
+                    edit_place: "",
+                    employee_edit_index: null,
+                    open_add_form: false,
+                    open_edit_form: false,
+                    
+                    employee_list: [
+                        { name: "Ambica", id: 151515, salary: "2000000", place: "Hyderabad" },
+                        { name: "Divya", id: 161616, salary: "3000000", place: "Hyderabad" },
+                        { name: "Sunitha", id: 141414, salary: "4000000", place: "Kakinada" },
+                        { name: "Renuka", id: 121212, salary: "1000000", place: "Kakinada" }
+                    ]
+                }
+            },
+            methods:{
+               do_open_edit_form(i){
+                    this.employee_edit_index=i;
+                    this.open_edit_form=true;
+                    this.edit_name=this.employee_list[i].name;
+                    this.edit_id=this.employee_list[i].id;
+                    this.edit_salary=this.employee_list[i].salary;
+                    this.edit_place=this.employee_list[i].place;
+               },
+               edit_employee(){
+                let index=this.employee_edit_index;
+                this.employee_list[index].name=this.edit_name;
+                this.employee_list[index].salary=this.edit_salary,
+                this.employee_list[index].id=this.edit_id,
+                this.employee_list[index].place=this.edit_place,
+                this.open_edit_form=false;
+               },
+               add_employee(){
+                this.employee_list.push({
+                    name:this.add_name,
+                    id:this.add_id,
+                    place:this.add_place,
+                    salary:this.add_salary
+
+                });
+                this.add_name="";
+                  id:this.add_id="";
+                  this.add_place="";
+                  this.add_salary="";
+
+               },
+               delete_employee(i){
+                this.employee_list.splice(i,1);
+
+               }
+
+            }
+
+
+
+        }).mount("#app");
+
+           
+            </script>
+</body>
+</html>
